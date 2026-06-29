@@ -12,7 +12,7 @@ Inspired by and adapted from [Java-Techie-jt/spring-graphql](https://github.com/
 | Layer | Choice |
 |-------|--------|
 | Runtime | Java 21 |
-| Framework | Spring Boot 3.3 |
+| Framework | Spring Boot 3.4 |
 | API | Spring for GraphQL |
 | Persistence | Spring Data JPA + MySQL 8.4 |
 | Build | Maven |
@@ -252,7 +252,7 @@ SELECT * FROM Product;
 | Port `3306` already in use | Another MySQL container/process | `docker ps --filter publish=3306` then stop the conflicting container |
 | Port `9191` already in use | Another app on 9191 | Stop the other process or set `server.port` in `application-local.properties` |
 | Empty `getProducts` result | Seed skipped because data already exists | `TRUNCATE TABLE Product;` then restart the app, or insert rows manually |
-| GraphiQL 404 or stuck on Loading | Wrong path or broken CDN in older Spring GraphQL | Use `http://localhost:9191/graphiql` (this repo ships a pinned GraphiQL `index.html`) |
+| GraphiQL 404 or stuck on Loading | App not started or wrong path | Use `http://localhost:9191/graphiql` after startup; requires Spring Boot 3.4+ (built-in GraphiQL CDN fix) |
 
 ### Reset the database
 
