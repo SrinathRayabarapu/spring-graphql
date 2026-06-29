@@ -40,7 +40,7 @@ ProductService
 ProductRepository (Spring Data JPA)
         │
         ▼
-MySQL (inventory_db)
+MySQL (product_db)
 ```
 
 GraphQL schema: `src/main/resources/graphql/schema.graphqls`
@@ -192,7 +192,7 @@ Default settings are in `src/main/resources/application.properties`:
 | Property | Default |
 |----------|---------|
 | Server port | `9191` |
-| Database URL | `jdbc:mysql://localhost:3306/inventory_db` |
+| Database URL | `jdbc:mysql://localhost:3306/product_db` |
 | Database user | `root` |
 | Database password | `passw@rd` |
 | GraphiQL | enabled at `/graphiql` |
@@ -231,7 +231,7 @@ docker compose logs -f mysql
 ### Connect to MySQL directly
 
 ```bash
-docker exec -it spring-graphql-mysql mysql -uroot -ppassw@rd inventory_db
+docker exec -it spring-graphql-mysql mysql -uroot -ppassw@rd product_db
 ```
 
 Useful checks:
@@ -259,7 +259,7 @@ docker compose down -v
 docker compose up -d
 ```
 
-This removes the Docker volume and recreates a fresh `inventory_db`.
+This removes the Docker volume and recreates a fresh `product_db`.
 
 ## Stop services
 
