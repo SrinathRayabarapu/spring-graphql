@@ -22,7 +22,7 @@ Inspired by and adapted from [Java-Techie-jt/spring-graphql](https://github.com/
 
 - **Query** all products or filter by category
 - **Mutate** stock levels and receive warehouse shipments
-- **Explore** the API interactively via GraphiQL at `/graphiql`
+- **Explore** the API interactively via the built-in **GraphiQL dashboard** at `/graphiql`
 - **Seed** sample products on first startup when the database is empty
 
 ## Architecture
@@ -123,9 +123,29 @@ The app starts on **http://localhost:9191**.
 
 On first run, six sample products are inserted automatically.
 
-### Open GraphiQL
+### GraphiQL dashboard
 
-Browser: **http://localhost:9191/graphiql**
+This project uses Spring Boot’s **built-in GraphiQL UI** (no custom HTML under `src/main/resources`). It is enabled in `application.properties`:
+
+```properties
+spring.graphql.graphiql.enabled=true
+spring.graphql.graphiql.path=/graphiql
+```
+
+| Endpoint | URL | Purpose |
+|----------|-----|---------|
+| GraphiQL dashboard | http://localhost:9191/graphiql | Interactive query editor and schema explorer |
+| GraphQL API | http://localhost:9191/graphql | HTTP POST endpoint for queries and mutations |
+
+**Open the dashboard**
+
+1. Ensure the app is running (`mvn spring-boot:run`).
+2. Open **http://localhost:9191/graphiql** in your browser.
+3. Run a query in the editor and click the play button (or press `Ctrl+Enter` / `Cmd+Enter`).
+
+**Customize the path** (optional): change `spring.graphql.graphiql.path` in `application.properties`, for example `/graphql-dashboard`. Restart the app and use the new URL.
+
+> **Note:** Spring Boot **3.4+** is required for the stock GraphiQL page to load correctly (older versions can get stuck on “Loading…” due to a CDN change upstream).
 
 ### Sample GraphQL operations
 
@@ -194,10 +214,11 @@ Default settings are in `src/main/resources/application.properties`:
 | Property | Default |
 |----------|---------|
 | Server port | `9191` |
+| GraphQL HTTP endpoint | `POST /graphql` |
+| GraphiQL dashboard | enabled at `/graphiql` |
 | Database URL | `jdbc:mysql://localhost:3306/product_db` |
 | Database user | `root` |
 | Database password | `passw@rd` |
-| GraphiQL | enabled at `/graphiql` |
 | Hibernate DDL | `update` |
 
 These values match `docker-compose.yml`. Override locally by creating `src/main/resources/application-local.properties` (gitignored) or by exporting environment variables supported by Spring Boot.
@@ -252,7 +273,8 @@ SELECT * FROM Product;
 | Port `3306` already in use | Another MySQL container/process | `docker ps --filter publish=3306` then stop the conflicting container |
 | Port `9191` already in use | Another app on 9191 | Stop the other process or set `server.port` in `application-local.properties` |
 | Empty `getProducts` result | Seed skipped because data already exists | `TRUNCATE TABLE Product;` then restart the app, or insert rows manually |
-| GraphiQL 404 or stuck on Loading | App not started or wrong path | Use `http://localhost:9191/graphiql` after startup; requires Spring Boot 3.4+ (built-in GraphiQL CDN fix) |
+| GraphiQL stuck on **Loading...** | Old Spring Boot / broken CDN | Use Spring Boot **3.4+** (this repo); open **http://localhost:9191/graphiql** after startup |
+| GraphiQL 404 | Wrong URL or UI disabled | Confirm `spring.graphql.graphiql.enabled=true` and use `/graphiql` (or your custom `spring.graphql.graphiql.path`) |
 
 ### Reset the database
 
