@@ -62,9 +62,11 @@ Docker Desktop must be **running** before you start MySQL.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/SrinathRayabarapu/spring-graphql.git
+git clone -b main https://github.com/SrinathRayabarapu/spring-graphql.git
 cd spring-graphql
 ```
+
+> **Note:** The default branch is `main`. If you previously ran this project with `inventory_db`, reset the Docker volume after pulling latest (`docker compose down -v && docker compose up -d`) so MySQL creates `product_db`.
 
 ### 2. Start MySQL
 
