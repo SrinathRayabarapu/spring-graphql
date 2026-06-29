@@ -1,18 +1,17 @@
 type Product{
-    id: ID,
+    id: ID
     name:String
     category:String
     price:Float
     stock:Int
 }
 
-
 type Query{
     getProducts:[Product]
     getProductsByCategory(category:String):[Product]
 }
 
-type  Mutation{
+type Mutation{
     updateStock(id:ID,stock:Int):Product
     receiveNewShipment(id:ID,quantity:Int):Product
 }
