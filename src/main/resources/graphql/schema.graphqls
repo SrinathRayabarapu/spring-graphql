@@ -1,17 +1,54 @@
-type Product{
+enum StockStatus {
+    IN_STOCK
+    LOW_STOCK
+    OUT_OF_STOCK
+}
+
+type Product {
     id: ID
-    name:String
-    category:String
-    price:Float
-    stock:Int
+    name: String
+    category: String
+    price: Float
+    stock: Int
+    stockStatus: StockStatus
 }
 
-type Query{
-    getProducts:[Product]
-    getProductsByCategory(category:String):[Product]
+input ProductInput {
+    name: String!
+    category: String!
+    price: Float!
+    stock: Int!
 }
 
-type Mutation{
-    updateStock(id:ID,stock:Int):Product
-    receiveNewShipment(id:ID,quantity:Int):Product
+input ProductFilter {
+    category: String
+    minPrice: Float
+    maxPrice: Float
+}
+
+type ProductPage {
+    content: [Product!]!
+    page: Int!
+    size: Int!
+    totalElements: Int!
+    totalPages: Int!
+}
+
+type Query {
+    getProducts: [Product]
+    getProductById(id: ID!): Product
+    getProductsByCategory(category: String): [Product]
+    searchProducts(filter: ProductFilter): [Product]
+    getProductsPage(page: Int = 0, size: Int = 5, filter: ProductFilter): ProductPage
+}
+
+type Mutation {
+    createProduct(input: ProductInput!): Product
+    updateStock(id: ID!, stock: Int!): Product
+    receiveNewShipment(id: ID!, quantity: Int!): Product
+    deleteProduct(id: ID!): Boolean
+}
+
+type Subscription {
+    stockUpdated: Product
 }
